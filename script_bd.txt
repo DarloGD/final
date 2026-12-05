@@ -1,0 +1,45 @@
+CREATE DATABASE EscuelaDB;
+GO
+
+USE EscuelaDB;
+GO
+
+CREATE TABLE Carreras
+(
+	Id TINYINT IDENTITY NOT NULL PRIMARY KEY,
+	Clave VARCHAR(15) NOT NULL UNIQUE,
+	Nombre_Carrera VARCHAR(100) NOT NULL
+);
+GO
+insert into Carreras(Clave, Nombre_Carrera) VALUES
+('ISC', 'Ingeniería en Sistemas Computacioneles'),
+('INF', 'Ingeniería en Informática'),
+('MEC', 'Ingeniería en Mecatrónica'),
+('AEV', 'Ingeniería en Animación y Esfectos Visuales')
+
+
+
+CREATE TABLE Alumnos
+(
+	NoControl VARCHAR(10) NOT NULL PRIMARY KEY,
+	Nombre VARCHAR(100) NOT NULL,
+	Apellidos VARCHAR(200) NOT NULL,
+	Correo VARCHAR(1500) NULL,
+	Semestre TINYINT NOT NULL CHECK(Semestre  BETWEEN 1 AND 12),
+	IdCarrera TINYINT NOT NULL,
+	CONSTRAINT FK_Alumnos_Carreras FOREIGN KEY (IdCarrera) REFERENCES Carreras(Id)
+);
+GO
+INSERT INTO Alumnos VALUES
+('26TE0001', 'Carlos','Hernandez', 'carlos@gmail.com',1,1),
+('26TE0002', 'Jesus','Carreon', 'jesus@gmail.com',1,1),
+('26TE0003', 'Jose Luis','Bibiano', 'joseluis@gmail.com',1,4)
+
+select * from Alumnos
+
+SELECT a.NoControl, a.Nombre, c.Nombre_Carrera
+ FROM Alumnos AS a INNER JOIN Carreras as c ON a.IdCarrera = c.Id
+
+
+SELECT @@SERVERNAME
+MACHENIKE-PC\SQLEXPRESS01
