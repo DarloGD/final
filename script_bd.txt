@@ -40,6 +40,34 @@ select * from Alumnos
 SELECT a.NoControl, a.Nombre, c.Nombre_Carrera
  FROM Alumnos AS a INNER JOIN Carreras as c ON a.IdCarrera = c.Id
 
+ Use EscuelaDB
 
+ CREATE TABLE Usuarios
+ (
+	Id INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+	Nombre VARCHAR(100) NOT NULL,
+	Usuario VARCHAR(50) NOT NULL,
+	Contrasena VARCHAR(100) NOT NULL,
+ 
+ );
+ GO
+ DROP TABLE dbo.Usuarios;
+GO
+
+ INSERT INTO Usuarios(Nombre, Usuario, Contrasena) VALUES
+ ('Carlos Alberto', 'Carlos', 'carlos123'),
+ ('Juan Manuel', 'Juan', 'juan123')
+ GO
+
+ ALTER TABLE dbo.Alumnos
+ADD Direccion VARCHAR(250) NULL;
+GO
+UPDATE dbo.Alumnos SET Direccion = 'Calle Hidalgo #142, Centro, Teziutlán, Pue.' WHERE NoControl = '26TE0001';
+UPDATE dbo.Alumnos SET Direccion = 'Av. Allende #85, Barrio de Chignaulingo, Teziutlán, Pue.' WHERE NoControl = '26TE0002';
+UPDATE dbo.Alumnos SET Direccion = 'Calle Mina #210, Fracc. Panorama, Teziutlán, Pue.' WHERE NoControl = '26TE0003';
+UPDATE dbo.Alumnos SET Direccion = 'Blvd. Xoloco #318, Barrio de Francia, Teziutlán, Pue.' WHERE NoControl = '26TE0005';
+
+GO
+ SELECT * FROM Usuarios;
 SELECT @@SERVERNAME
 MACHENIKE-PC\SQLEXPRESS01
