@@ -1,0 +1,14 @@
+# .NET build output
+**/bin/
+**/obj/
+
+# Angular and Node.js
+**/node_modules/
+**/.angular/
+**/dist/
+
+# Local development configuration
+/EscuelaAPI/appsettings.Development.json
+
+# Visual Studio
+.vs/
