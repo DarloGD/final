@@ -82,7 +82,7 @@ export class ZonasMapaService {
       ]
     }
   };
-
+//comenatrios 
   obtenerZonas(): Record<string, ZonaMapa> {
     return this.zonas;
   }
