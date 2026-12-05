@@ -1,0 +1,73 @@
+CREATE DATABASE EscuelaDB;
+GO
+
+USE EscuelaDB;
+GO
+
+CREATE TABLE Carreras
+(
+	Id TINYINT IDENTITY NOT NULL PRIMARY KEY,
+	Clave VARCHAR(15) NOT NULL UNIQUE,
+	Nombre_Carrera VARCHAR(100) NOT NULL
+);
+GO
+insert into Carreras(Clave, Nombre_Carrera) VALUES
+('ISC', 'Ingeniería en Sistemas Computacioneles'),
+('INF', 'Ingeniería en Informática'),
+('MEC', 'Ingeniería en Mecatrónica'),
+('AEV', 'Ingeniería en Animación y Esfectos Visuales')
+
+
+
+CREATE TABLE Alumnos
+(
+	NoControl VARCHAR(10) NOT NULL PRIMARY KEY,
+	Nombre VARCHAR(100) NOT NULL,
+	Apellidos VARCHAR(200) NOT NULL,
+	Correo VARCHAR(1500) NULL,
+	Semestre TINYINT NOT NULL CHECK(Semestre  BETWEEN 1 AND 12),
+	IdCarrera TINYINT NOT NULL,
+	CONSTRAINT FK_Alumnos_Carreras FOREIGN KEY (IdCarrera) REFERENCES Carreras(Id)
+);
+GO
+INSERT INTO Alumnos VALUES
+('26TE0001', 'Carlos','Hernandez', 'carlos@gmail.com',1,1),
+('26TE0002', 'Jesus','Carreon', 'jesus@gmail.com',1,1),
+('26TE0003', 'Jose Luis','Bibiano', 'joseluis@gmail.com',1,4)
+
+select * from Alumnos
+
+SELECT a.NoControl, a.Nombre, c.Nombre_Carrera
+ FROM Alumnos AS a INNER JOIN Carreras as c ON a.IdCarrera = c.Id
+
+ Use EscuelaDB
+
+ CREATE TABLE Usuarios
+ (
+	Id INT IDENTITY(1,1) NOT NULL PRIMARY KEY,
+	Nombre VARCHAR(100) NOT NULL,
+	Usuario VARCHAR(50) NOT NULL,
+	Contrasena VARCHAR(100) NOT NULL,
+ 
+ );
+ GO
+ DROP TABLE dbo.Usuarios;
+GO
+
+ INSERT INTO Usuarios(Nombre, Usuario, Contrasena) VALUES
+ ('Carlos Alberto', 'Carlos', 'carlos123'),
+ ('Juan Manuel', 'Juan', 'juan123')
+ GO
+
+ ALTER TABLE dbo.Alumnos
+ADD Direccion VARCHAR(250) NULL;
+GO
+UPDATE dbo.Alumnos SET Direccion = 'Calle Hidalgo #142, Centro, Teziutlán, Pue.' WHERE NoControl = '26TE0001';
+UPDATE dbo.Alumnos SET Direccion = 'Av. Allende #85, Barrio de Chignaulingo, Teziutlán, Pue.' WHERE NoControl = '26TE0002';
+UPDATE dbo.Alumnos SET Direccion = 'Calle Mina #210, Fracc. Panorama, Teziutlán, Pue.' WHERE NoControl = '26TE0003';
+UPDATE dbo.Alumnos SET Direccion = 'Blvd. Xoloco #318, Barrio de Francia, Teziutlán, Pue.' WHERE NoControl = '26TE0005';
+
+GO
+ SELECT * FROM Usuarios;
+SELECT @@SERVERNAME
+MACHENIKE-PC\SQLEXPRESS01
