@@ -17,5 +17,7 @@ public partial class Alumnos
 
     public byte IdCarrera { get; set; }
 
-    public virtual Carreras? IdCarreraNavigation { get; set; } = null!;
+    public string? Direccion { get; set; }
+
+    public virtual Carreras IdCarreraNavigation { get; set; } = null!;
 }

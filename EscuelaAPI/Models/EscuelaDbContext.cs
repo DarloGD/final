@@ -19,6 +19,8 @@ public partial class EscuelaDbContext : DbContext
 
     public virtual DbSet<Carreras> Carreras { get; set; }
 
+    public virtual DbSet<Usuarios> Usuarios { get; set; }
+
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         => optionsBuilder.UseSqlServer("name=SqlServerConnection");
 
@@ -36,6 +38,9 @@ public partial class EscuelaDbContext : DbContext
                 .IsUnicode(false);
             entity.Property(e => e.Correro)
                 .HasMaxLength(1500)
+                .IsUnicode(false);
+            entity.Property(e => e.Direccion)
+                .HasMaxLength(250)
                 .IsUnicode(false);
             entity.Property(e => e.Nombre)
                 .HasMaxLength(100)
@@ -61,6 +66,21 @@ public partial class EscuelaDbContext : DbContext
                 .HasMaxLength(100)
                 .IsUnicode(false)
                 .HasColumnName("Nombre_Carrera");
+        });
+
+        modelBuilder.Entity<Usuarios>(entity =>
+        {
+            entity.HasKey(e => e.Id).HasName("PK__Usuarios__3214EC07C1263BEB");
+
+            entity.Property(e => e.Contrasena)
+                .HasMaxLength(100)
+                .IsUnicode(false);
+            entity.Property(e => e.Nombre)
+                .HasMaxLength(100)
+                .IsUnicode(false);
+            entity.Property(e => e.Usuario)
+                .HasMaxLength(50)
+                .IsUnicode(false);
         });
 
         OnModelCreatingPartial(modelBuilder);
