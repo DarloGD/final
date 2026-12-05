@@ -1,1 +1,21 @@
-/* You can add global styles to this file, and also import other style files */
+@import "leaflet/dist/leaflet.css";
+
+/* VARIABLES GLOBALES */
+
+
+
+.VerGrafica {
+  background-color: #2b6cda;
+  color: white;
+  display: flex;
+  border-radius: 5px;
+  font-size: 1.1rem;
+  border: none;
+}
+
+.VerGrafica:hover,
+.VerGrafica:focus
+ {
+  background-color: #1f53ad;
+  color: white;
+}

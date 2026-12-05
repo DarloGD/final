@@ -9,9 +9,10 @@ export class AlumnosApi {
     private http = inject(HttpClient);
     private url = `${environment.apiURL}/Alumnos`;
 
-    listar() : Observable<Alumno[]>{
-        return this.http.get<Alumno[]>(this.url);
+      listar() : Observable<Alumno[]>{
+        return this.http.get<Alumno[]>(`${this.url}/AlumnosConCarrera`);
     }
+
 
     crear(alumno : Alumno) : Observable<Alumno>{
         return this.http.post<Alumno>(this.url, alumno);

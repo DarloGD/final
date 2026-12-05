@@ -1,0 +1,22 @@
+<main class="contenedor-grafica-page">
+  <section class="tarjeta-grafica">
+    <header class="encabezado">
+      <h1>Estadística de Alumnos por Carrera</h1>
+      <button routerLink="/" class="btn-volver">Volver a Alumnos</button>
+    </header>
+
+    @if (cargando()) {
+      <p class="estado">Cargando datos de la API...</p>
+    }
+
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+
+    @if (!cargando() && !error()) {
+      <div class="caja-canvas">
+        <canvas #graficaBarras></canvas>
+      </div>
+    }
+  </section>
+</main>

@@ -6,7 +6,7 @@ import { Carrera } from '../../Modelos/carrera';
 import { Alumno } from '../../Modelos/alumno';
 import { HttpErrorResponse } from '@angular/common/http';
 import { mensajeError } from '../../Utils/errores';
-import { createFind } from 'rxjs/internal/operators/find';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -15,61 +15,67 @@ import { createFind } from 'rxjs/internal/operators/find';
   templateUrl: './alumnos-page.html',
 })
 export class AlumnosPage implements OnInit {
- 
   private servicioAlumnos = inject(AlumnosApi);
   private servicioCarreras = inject(CarrerasApi);
   private fb = inject(NonNullableFormBuilder);
+  private router = inject(Router);
 
   alumnos = signal<Alumno[]>([]);
   carreras = signal<Carrera[]>([]);
   error = signal('');
 
   form = this.fb.group({
-    noControl:['',[Validators.required, Validators.maxLength(10)]],
-    nombre: ['',[Validators.required, Validators.maxLength(100)]],
-    apellidos: ['',[Validators.required, Validators.maxLength(200)]],
-    correo: ['',[Validators.email]],
-    semestre : [1,[Validators.required, Validators.min(1,), Validators.max(12)]],
-    idCarrera :[0,[Validators.required, Validators.min(1,)]],
+    noControl: ['', [Validators.required, Validators.maxLength(10)]],
+    nombre: ['', [Validators.required, Validators.maxLength(100)]],
+    apellidos: ['', [Validators.required, Validators.maxLength(200)]],
+    correo: ['', [Validators.email]],
+    semestre: [1, [Validators.required, Validators.min(1), Validators.max(12)]],
+    idCarrera: [0, [Validators.required, Validators.min(1)]],
   });
 
-   ngOnInit(): void {
+  ngOnInit(): void {
     this.servicioCarreras.listar().subscribe({
-      next: datos => {
-        this.carreras.set(datos)
-        console.log(this.carreras())
+      next: (datos) => {
+        this.carreras.set(datos);
+        console.log(this.carreras());
       },
-      error: (e: HttpErrorResponse)=> this.error.set(mensajeError(e))
+      error: (e: HttpErrorResponse) => this.error.set(mensajeError(e)),
     });
     this.cargarAlumnos();
   }
-  guardar() : void{
-    if(this.form.invalid)
-      return;
+
+  guardar(): void {
+    if (this.form.invalid) return;
     const datosAlumno = this.form.getRawValue();
-    const alumno : Alumno = {...datosAlumno, correro: datosAlumno.correo || null};
+    const alumno: Alumno = { ...datosAlumno, correro: datosAlumno.correo || null };
     this.servicioAlumnos.crear(alumno).subscribe({
-      next: () => this.form.reset(),
-      error: (e: HttpErrorResponse ) => this.error.set(mensajeError(e))
-    })
+      next: () => {
+        this.form.reset();
+        this.cargarAlumnos(); // Aprovechamos para refrescar la tabla al guardar
+      },
+      error: (e: HttpErrorResponse) => this.error.set(mensajeError(e)),
+    });
   }
 
-  cargarAlumnos(): void{
+  cargarAlumnos(): void {
     this.servicioAlumnos.listar().subscribe({
-      next: datos =>{
+      next: (datos) => {
         this.alumnos.set(datos);
         console.log(this.alumnos());
         this.error.set('');
       },
-      error: (e: HttpErrorResponse ) => this.error.set(mensajeError(e))
-    })
+      error: (e: HttpErrorResponse) => this.error.set(mensajeError(e)),
+    });
   }
 
-  eliminar(nc: string){
+  eliminar(nc: string): void {
     this.servicioAlumnos.eliminar(nc).subscribe({
       next: () => this.cargarAlumnos(),
-      error: (e: HttpErrorResponse ) => this.error.set(mensajeError(e))
-    })
+      error: (e: HttpErrorResponse) => this.error.set(mensajeError(e)),
+    });
   }
 
+  irAGrafica(): void {
+    this.router.navigate(['/graficas']);
+  }
 }
