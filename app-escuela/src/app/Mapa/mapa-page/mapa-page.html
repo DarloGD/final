@@ -1,1 +1,82 @@
-<p>mapa-page works!</p>
+<div class="container-fluid py-4">
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-header d-flex justify-content-between align-items-center">
+          <span class="fw-bold">Ubicación de Alumnos</span>
+          <button type="button" routerLink="/" class="btn btn-sm btn-outline-secondary">
+            Volver
+          </button>
+        </div>
+
+        <div class="card-body d-flex flex-column gap-3">
+          <div>
+            <label for="selectAlumno" class="form-label fw-semibold">Consultar Alumno:</label>
+            <select
+              id="selectAlumno"
+              name="selectAlumno"
+              class="form-select"
+              [(ngModel)]="noControlBuscado"
+              (change)="seleccionarDesdeFormulario()"
+            >
+              @for (al of alumnos(); track al.noControl) {
+                <option [value]="al.noControl">
+                  {{ al.noControl }} - {{ al.nombre }} {{ al.apellidos }}
+                </option>
+              }
+            </select>
+          </div>
+
+          @if (alumnoSeleccionado(); as al) {
+            <div class="p-3 bg-light border rounded">
+              <h5 class="mb-2 text-primary">{{ al.nombre }} {{ al.apellidos }}</h5>
+              <p class="mb-1"><strong>No. Control:</strong> {{ al.noControl }}</p>
+              <p class="mb-1">
+                <strong>Carrera:</strong>
+                <span class="badge text-bg-primary ms-1">
+                  {{ al.idCarreraNavigation?.clave || al.idCarrera }}
+                </span>
+                {{ al.idCarreraNavigation?.nombreCarrera || '' }}
+              </p>
+              <p class="mb-1"><strong>Semestre:</strong> {{ al.semestre }}°</p>
+              <p class="mb-1"><strong>Dirección:</strong> {{ al.direccion || 'Sin dirección registrada' }}</p>
+              <p class="mb-0"><strong>Zona asignada:</strong> {{ al.zonaNombre }}</p>
+
+              <hr />
+
+              <label for="selectZona" class="form-label fw-semibold">
+                Cambiar Zona (Punto aleatorio):
+              </label>
+              <label for="selectZona" class="form-label fw-semibold">
+                esta funcion es solo para mostrar el funionamiento profe
+              </label>
+              <div class="input-group">
+                <select
+                  id="selectZona"
+                  name="selectZona"
+                  class="form-select"
+                  [(ngModel)]="zonaSeleccionadaForm"
+                >
+                  @for (z of listaZonas; track z.clave) {
+                    <option [value]="z.clave">{{ z.nombre }}</option>
+                  }
+                </select>
+                <button type="button" class="btn btn-primary" (click)="actualizarZonaAlumno()">
+                  Ubicar
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body p-0">
+          <div id="map" style="width: 100%; height: 550px; border-radius: 0.375rem;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

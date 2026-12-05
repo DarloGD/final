@@ -50,6 +50,11 @@ public partial class EscuelaDbContext : DbContext
                 .HasForeignKey(d => d.IdCarrera)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_Alumnos_Carreras");
+            entity.Property(e => e.Direccion)
+                .HasMaxLength(250)
+                .IsUnicode(false);
+
+
         });
 
         modelBuilder.Entity<Carreras>(entity =>

@@ -31,13 +31,13 @@ export class AlumnosPage implements OnInit {
     correo: ['', [Validators.email]],
     semestre: [1, [Validators.required, Validators.min(1), Validators.max(12)]],
     idCarrera: [0, [Validators.required, Validators.min(1)]],
+    direccion: ['', [Validators.maxLength(250)]],
   });
 
   ngOnInit(): void {
     this.servicioCarreras.listar().subscribe({
       next: (datos) => {
         this.carreras.set(datos);
-        console.log(this.carreras());
       },
       error: (e: HttpErrorResponse) => this.error.set(mensajeError(e)),
     });
@@ -47,11 +47,16 @@ export class AlumnosPage implements OnInit {
   guardar(): void {
     if (this.form.invalid) return;
     const datosAlumno = this.form.getRawValue();
-    const alumno: Alumno = { ...datosAlumno, correro: datosAlumno.correo || null };
+    const alumno: Alumno = {
+      ...datosAlumno,
+      correro: datosAlumno.correo || null,
+      direccion: datosAlumno.direccion || null,
+    };
+
     this.servicioAlumnos.crear(alumno).subscribe({
       next: () => {
         this.form.reset();
-        this.cargarAlumnos(); // Aprovechamos para refrescar la tabla al guardar
+        this.cargarAlumnos();
       },
       error: (e: HttpErrorResponse) => this.error.set(mensajeError(e)),
     });
@@ -61,7 +66,6 @@ export class AlumnosPage implements OnInit {
     this.servicioAlumnos.listar().subscribe({
       next: (datos) => {
         this.alumnos.set(datos);
-        console.log(this.alumnos());
         this.error.set('');
       },
       error: (e: HttpErrorResponse) => this.error.set(mensajeError(e)),
@@ -77,5 +81,9 @@ export class AlumnosPage implements OnInit {
 
   irAGrafica(): void {
     this.router.navigate(['/graficas']);
+  }
+
+  irAMapa(): void {
+    this.router.navigate(['/mapa']);
   }
 }
